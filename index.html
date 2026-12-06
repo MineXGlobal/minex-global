@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MineX Global</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:440px;margin:auto;padding:22px}
+.logo{text-align:center;font-size:30px;font-weight:bold;color:#35c9ff;margin:20px}
+.card{background:#12243a;padding:20px;border-radius:16px;margin:15px 0;text-align:center}
+.balance{font-size:32px;color:#35c9ff;font-weight:bold}
+button{background:#168bd0;color:white;border:0;padding:14px;border-radius:10px;width:100%;font-size:16px;font-weight:bold;margin-top:12px}
+.level{display:flex;justify-content:space-between;align-items:center;background:#12243a;padding:14px;border-radius:12px;margin:9px 0}
+.small{color:#9cb2c9;font-size:13px}
+h2{text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">💎 MineX Global</div>
+<div class="card">
+<div class="small">YOUR MINING BALANCE</div>
+<div class="balance" id="balance">0 MX</div>
+<p class="small">Mining Power: <span id="power">1</span></p>
+</div>
+<div class="card">
+<h2>🚀 TON Wallet</h2>
+<p class="small">Connect your TON wallet to upgrade mining.</p>
+<button onclick="connectWallet()">Connect Wallet</button>
+<p id="wallet" class="small">Wallet not connected</p>
+</div>
+<h2>⚡ Mining Upgrades</h2>
+<div id="levels"></div>
+</div>
+<script>
+const prices=[5,10,15,20,25,30,35,40,45,50];
+const levels=document.getElementById("levels");
+prices.forEach((price,i)=>{
+ const div=document.createElement("div");
+ div.className="level";
+ div.innerHTML=`<div><b>Level ${i+1}</b><br><span class="small">Mining Power +1</span></div><b>${price} TON</b>`;
+ levels.appendChild(div);
+});
+function connectWallet(){
+ alert("TON Connect integration will be activated in the next step.");
+}
+</script>
+</body>
+</html>
